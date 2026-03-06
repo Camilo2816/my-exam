@@ -72,3 +72,24 @@ export const deleteActorService = async (id: string | number): Promise<void> => 
         throw error;
     }
 };
+
+export const addMovieToActor = async (actorId: string | number, movieId: string): Promise<any> => {
+    try {
+        const response = await fetch(`${API_URL}/${actorId}/movies/${movieId}`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            }
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json().catch(() => ({}));
+            throw new Error(errorData.message || `HTTP error! status: ${response.status}`);
+        }
+
+        return await response.json();
+    } catch (error) {
+        console.error("Error associating movie to actor:", error);
+        throw error;
+    }
+};

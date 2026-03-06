@@ -26,10 +26,27 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-zinc-50 dark:bg-black min-h-screen flex flex-col`}
       >
         <ActorProvider>
-          {children}
+          <header className="bg-white dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800 sticky top-0 z-50">
+            <div className="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
+              <a href="/" className="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-600 to-purple-600">
+                My Exam
+              </a>
+              <nav className="flex gap-6">
+                <a href="/actors" className="text-sm font-medium text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors">
+                  Actores
+                </a>
+                <a href="/movies" className="text-sm font-medium text-zinc-600 hover:text-black dark:text-zinc-400 dark:hover:text-white transition-colors">
+                  Películas
+                </a>
+              </nav>
+            </div>
+          </header>
+          <main className="flex-grow">
+            {children}
+          </main>
         </ActorProvider>
       </body>
     </html>
